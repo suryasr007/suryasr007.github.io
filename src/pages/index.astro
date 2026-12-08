@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import BackendMotifs from '../components/BackendMotifs.astro';
 import LabActivity from '../components/LabActivity.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import TagList from '../components/TagList.astro';
@@ -14,9 +15,12 @@ const projectIcons = [Package, Workflow, Server];
 ---
 <BaseLayout title={`${profile.name} | ${profile.title}`} description={profile.intro}>
   <Hero />
-  <section id="about" class="portfolio-section">
-    <SectionHeading number="01" label="About me" title="An engineer who never stops learning." />
-    <p class="lead">{profile.about}</p><p class="muted">{profile.focus}</p>
+  <section id="about" class="portfolio-section about-section">
+    <div class="about-copy">
+      <SectionHeading number="01" label="About me" title="An engineer who never stops learning." />
+      <p class="lead">{profile.about}</p><p class="muted">{profile.focus}</p>
+    </div>
+    <BackendMotifs />
   </section>
   <section id="philosophy" class="portfolio-section">
     <SectionHeading number="02" label="Engineering philosophy" title="How I think. How I build." accent="var(--orange)" />
@@ -103,4 +107,6 @@ h3 { margin:.65rem 0 .35rem; font-size:1.1rem; line-height:1.4; }
 @media(max-width:760px){.project-grid{grid-template-columns:1fr}.portfolio-section{padding-block:2.3rem}}
 @media(max-width:540px){.card-grid,.philosophy-grid{grid-template-columns:1fr}.panel{padding:1.15rem}}
 .role-label {color:var(--item-accent);font-weight:650;margin:.3rem 0;} .previous-skills {margin-top:1rem;border-top:1px solid var(--border);padding-top:.65rem;}
+.about-section {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.43fr);gap:clamp(1rem,4vw,3rem);align-items:center}
+@media(max-width:760px){.about-section{grid-template-columns:1fr;gap:0}}
 </style>
