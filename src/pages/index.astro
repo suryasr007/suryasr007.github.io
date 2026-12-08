@@ -52,7 +52,7 @@ const projectIcons = [Package, Workflow, Server];
     </ol>
   </section>
   <section id="projects" class="portfolio-section">
-    <SectionHeading number="06" label="Selected work" title="Things I've built" />
+    <SectionHeading number="06" label="Open source" title="My open-source projects" />
     <div class="project-grid">
       {projects.map((item,i) => { const Icon=projectIcons[i]; return (
         <article class="panel" style={`--item-accent:${colors[i]}`}><div class="project-icon"><Icon size={28} aria-hidden="true" />{item.url && <a href={item.url} aria-label={`View ${item.title}`}><ArrowUpRight size={21} aria-hidden="true" /></a>}</div><h3>{item.title}</h3><p>{item.description}</p><TagList tags={item.tags} accent={colors[i]} /></article>

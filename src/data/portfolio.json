@@ -184,25 +184,6 @@
         "Open source"
       ],
       "url": "https://github.com/suryasr007/random-password-generator"
-    },
-    {
-      "title": "Automated Review App Testing",
-      "description": "Automated validation of live review deployments during pull request workflows.",
-      "tags": [
-        "GitHub Actions",
-        "Heroku"
-      ],
-      "url": "https://niteo.co/blog/staging-like-its-2020"
-    },
-    {
-      "title": "Infrastructure Automation",
-      "description": "Reducing repetitive enterprise operations through software and configuration management.",
-      "tags": [
-        "Python",
-        "AWS",
-        "Ansible"
-      ],
-      "url": null
     }
   ],
   "ai": {
