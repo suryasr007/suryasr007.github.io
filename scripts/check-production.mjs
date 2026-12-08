@@ -1,0 +1,18 @@
+import { readFile, access } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const read = path => readFile('dist/' + path, 'utf8');
+const home = await read('index.html');
+const blog = await read('blog/index.html');
+const sitemap = await read('sitemap.xml');
+const rss = await read('rss.xml');
+const robots = await read('robots.txt');
+const domain = 'https://iamsuryateja.dev';
+assert(home.includes(domain), 'Homepage canonical domain missing');
+assert(blog.includes(domain + '/blog/'), 'Blog canonical missing');
+assert(sitemap.includes('<loc>' + domain + '/</loc>'), 'Homepage missing from sitemap');
+assert(sitemap.includes('<loc>' + domain + '/blog/</loc>'), 'Blog missing from sitemap');
+assert(rss.includes(domain + '/blog/'), 'RSS canonical domain missing');
+assert(robots.includes(domain + '/sitemap.xml'), 'Robots sitemap missing');
+await access('dist/favicon.svg');
+await access('dist/404.html');
+console.log('Production smoke checks passed.');

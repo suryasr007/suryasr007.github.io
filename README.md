@@ -31,7 +31,21 @@ Before publication, verify employment dates, current role, project URLs, article
 
 ## Deployment
 
-CI validates the build only. The original root index.html and style.css remain unchanged. Keep the existing Pages deployment settings until the new site is approved. Astro deployment and optional Cloudflare previews are deferred.
+The production domain is https://iamsuryateja.dev. GitHub Actions builds and deploys only dist/ from master. The legacy root HTML/CSS is retained for rollback; it is not part of the Astro deployment.
+
+### First deployment
+
+1. Review and merge the production-launch PR after CI passes.
+2. Verify the domain in GitHub account Settings → Pages using the TXT record GitHub supplies.
+3. In repository Settings → Pages, set the build source to GitHub Actions and save the custom domain iamsuryateja.dev.
+4. In Namecheap Advanced DNS, add A records for host @: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. Add CNAME for host www pointing to suryasr007.github.io. Remove conflicting parking/redirect records for those hosts only; preserve unrelated records. Do not use wildcard DNS.
+5. Run Deploy Astro to GitHub Pages from the Actions tab on master if the automatic run did not deploy.
+6. After DNS validation and certificate issuance, enable Enforce HTTPS in Pages settings.
+7. Check the home page, blog, RSS, sitemap, robots.txt, favicon and 404 page on the live domain.
+
+GitHub's guide: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+
+Run local checks with npm ci, npm run check, npm run build, node scripts/check-performance.mjs, and node scripts/check-production.mjs. Real browser and Lighthouse checks remain manual. A successful artifact budget check is not a measured Lighthouse score.
 
 ## Performance and compatibility
 
@@ -156,7 +170,7 @@ git commit -m "Publish article about LLM inference"
 git push -u origin HEAD
 ```
 
-Create a pull request and merge after CI passes. The article will be live after the Astro production deployment is configured and completes successfully.
+Create a pull request and merge after CI passes. The article will be live after the Astro production deployment completes successfully.
 
 ### Reference
 
