@@ -1,0 +1,193 @@
+{
+  "profile": {
+    "name": "Surya Teja Valluri",
+    "title": "Senior Backend Engineer (Python)",
+    "location": "Hyderabad, India",
+    "intro": "Building reliable systems, solving complex problems and staying curious about what comes next.",
+    "about": "I specialize in backend development, distributed systems and infrastructure automation. Over a decade of engineering, I have worked across diverse domains, translating complex requirements into practical software. Python is my primary language, but my engineering approach is not limited to one language or industry.",
+    "focus": "Currently exploring the intersection of backend engineering and Applied AI.",
+    "github": "https://github.com/suryasr007",
+    "email": "94suryateja@gmail.com",
+    "linkedin": null,
+    "resume": null
+  },
+  "philosophy": [
+    [
+      "Understand the why",
+      "A working solution is only the beginning. Understanding why it works makes us better engineers."
+    ],
+    [
+      "Keep things simple",
+      "Complexity should be justified by the problem, not introduced by the solution."
+    ],
+    [
+      "Learn by building",
+      "Hands-on experiments, real problems and mistakes are valuable teachers."
+    ],
+    [
+      "Stay curious",
+      "Experience should deepen curiosity, not limit it to familiar technologies or industries."
+    ],
+    [
+      "Progress over perfection",
+      "Build, test, learn, improve and repeat."
+    ]
+  ],
+  "expertise": [
+    {
+      "title": "Backend Engineering",
+      "skills": [
+        "Python",
+        "Django",
+        "Pyramid",
+        "REST APIs",
+        "OpenAPI",
+        "TDD"
+      ],
+      "detail": "Reliable APIs and maintainable application services."
+    },
+    {
+      "title": "Cloud & DevOps",
+      "skills": [
+        "AWS",
+        "Docker",
+        "Ansible",
+        "AWX",
+        "CI/CD"
+      ],
+      "detail": "Automated infrastructure and delivery workflows."
+    },
+    {
+      "title": "Data & Distributed Systems",
+      "skills": [
+        "PostgreSQL",
+        "MySQL",
+        "Celery",
+        "Redis",
+        "SQLAlchemy"
+      ],
+      "detail": "Data access, asynchronous tasks and distributed processing."
+    },
+    {
+      "title": "Applied AI · Learning",
+      "skills": [
+        "LLM APIs",
+        "Inference",
+        "Ollama",
+        "Groq"
+      ],
+      "detail": "Hands-on experiments with intelligent applications."
+    }
+  ],
+  "domains": [
+    [
+      "Media & Entertainment",
+      "Media supply chains, workflow automation and AWS integrations."
+    ],
+    [
+      "Cloud Infrastructure",
+      "Provisioning, configuration management and infrastructure automation."
+    ],
+    [
+      "SaaS Platforms",
+      "API services, GPU-based platforms and distributed applications."
+    ],
+    [
+      "IT Operations",
+      "Enterprise automation, DNS management and operational tooling."
+    ]
+  ],
+  "interests": [
+    "FinTech",
+    "Healthcare",
+    "E-commerce",
+    "AI products",
+    "Emerging technologies"
+  ],
+  "experience": [
+    {
+      "company": "ValueLabs LLP",
+      "period": "From November 2021",
+      "domain": "Media & Entertainment",
+      "details": [
+        "Django backend development for a media supply chain platform.",
+        "Automated workflows for SDVI Rally.",
+        "Integrated AWS services including EC2, S3, Glue, Athena and QuickSight."
+      ]
+    },
+    {
+      "company": "Niteo GmbH",
+      "period": "From July 2019",
+      "domain": "SaaS & Cloud Platforms",
+      "details": [
+        "Built REST APIs for GPU-backed SaaS using Pyramid, Celery and Redis.",
+        "Implemented limited-access collaborator API keys.",
+        "Automated review app validation, monitored task queues and optimized SQL queries.",
+        "Automated AWS EC2 scaling using Lambda."
+      ]
+    },
+    {
+      "company": "Tech Mahindra",
+      "period": "September 2016 – July 2019",
+      "domain": "Infrastructure & IT Operations",
+      "details": [
+        "Led a small team automating DNS record management.",
+        "Automated server decommissioning and Unix account creation.",
+        "Implemented configuration management with Ansible and AWX."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Random Password Generator",
+      "description": "Open-source Python package for password generation.",
+      "tags": [
+        "Python",
+        "Open source"
+      ],
+      "url": "https://github.com/suryasr007/random-password-generator"
+    },
+    {
+      "title": "Automated Review App Testing",
+      "description": "Automated validation of live review deployments during pull request workflows.",
+      "tags": [
+        "GitHub Actions",
+        "Heroku"
+      ],
+      "url": "https://niteo.co/blog/staging-like-its-2020"
+    },
+    {
+      "title": "Infrastructure Automation",
+      "description": "Reducing repetitive enterprise operations through software and configuration management.",
+      "tags": [
+        "Python",
+        "AWS",
+        "Ansible"
+      ],
+      "url": null
+    }
+  ],
+  "ai": {
+    "completed": [
+      "Local and cloud LLM inference",
+      "Streaming API responses",
+      "Reasoning effort and token analysis"
+    ],
+    "next": [
+      "Retrieval-augmented generation",
+      "Tool calling and AI agents",
+      "Production AI systems"
+    ]
+  },
+  "writing": [
+    {
+      "title": "Staging like it's 2020",
+      "description": "Automating staging environments and deployment workflows.",
+      "url": "https://niteo.co/blog/staging-like-its-2020",
+      "tags": [
+        "CI/CD",
+        "Engineering"
+      ]
+    }
+  ]
+}

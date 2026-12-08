@@ -1,0 +1,11 @@
+---
+interface Props { tags: string[]; accent?: string; }
+const { tags, accent = 'var(--accent)' } = Astro.props;
+---
+<ul class="tags" style={`--tag-accent: ${accent}`} aria-label="Topics">
+  {tags.map(tag => <li>{tag}</li>)}
+</ul>
+<style>
+.tags { display:flex; flex-wrap:wrap; gap:.45rem; padding:0; margin:.8rem 0 0; list-style:none; }
+li { color:var(--tag-accent); background:color-mix(in srgb,var(--tag-accent) 9%,var(--panel)); border:1px solid color-mix(in srgb,var(--tag-accent) 25%,var(--border)); padding:.18rem .6rem; border-radius:.4rem; font-size:.78rem; font-weight:550; }
+</style>
