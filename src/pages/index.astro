@@ -1,47 +1,111 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Server, Cloud, Database, BrainCircuit } from 'lucide-astro';
-const areas = [
-  { title: 'Backend Engineering', detail: 'Python · Django · REST APIs', icon: Server, color: 'var(--accent)' },
-  { title: 'Cloud & DevOps', detail: 'AWS · Docker · Ansible', icon: Cloud, color: 'var(--blue)' },
-  { title: 'Distributed Systems', detail: 'PostgreSQL · Redis · Celery', icon: Database, color: 'var(--amber)' },
-  { title: 'Applied AI — Learning', detail: 'LLM APIs · Inference · Experiments', icon: BrainCircuit, color: 'var(--purple)' },
-];
+import Hero from '../components/Hero.astro';
+import BackendMotifs from '../components/BackendMotifs.astro';
+import LabActivity from '../components/LabActivity.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import TagList from '../components/TagList.astro';
+import { Lightbulb, Layers, Hammer, Compass, TrendingUp, Server, Cloud, Database, BrainCircuit, Film, Network, Package, Workflow, ArrowUpRight, CheckCircle, CircleDashed } from 'lucide-astro';
+import { profile, philosophy, expertise, domains, interests, experience, projects, ai, writing } from '../data/portfolio.json';
+const colors = ['var(--accent)','var(--blue)','var(--amber)','var(--purple)','var(--orange)'];
+const philosophyIcons = [Lightbulb, Layers, Hammer, Compass, TrendingUp];
+const expertiseIcons = [Server, Cloud, Database, BrainCircuit];
+const domainIcons = [Film, Cloud, Layers, Network];
+const projectIcons = [Package, Workflow];
 ---
-<BaseLayout title="Surya Teja Valluri | Software Engineer" description="Python backend engineering, infrastructure automation and Applied AI exploration.">
-  <section class="hero">
-    <p class="eyebrow">Building. Learning. Evolving.</p>
-    <h1>Surya Teja Valluri</h1>
-    <h2>Senior Python Backend Engineer</h2>
-    <p>Building reliable systems and exploring Applied AI.</p>
-    <p class="location">Hyderabad, India</p>
+<BaseLayout title={`${profile.name} | ${profile.title}`} description={profile.intro}>
+  <Hero />
+  <section id="about" class="portfolio-section about-section">
+    <div class="about-copy">
+      <SectionHeading number="01" label="About me" title="An engineer who never stops learning." />
+      <p class="lead">{profile.about}</p><p class="muted">{profile.focus}</p>
+    </div>
+    <BackendMotifs />
   </section>
-  <section aria-labelledby="expertise">
-    <h2 id="expertise">Engineering expertise</h2>
-    <div class="grid">
-      {areas.map(({title, detail, icon: Icon, color}) => (
-        <article class="card" style={`--card-accent: ${color}`}>
-          <Icon size={26} aria-hidden="true" />
-          <h3>{title}</h3>
-          <p>{detail}</p>
+  <section id="philosophy" class="portfolio-section">
+    <SectionHeading number="02" label="Engineering philosophy" title="How I think. How I build." accent="var(--orange)" />
+    <div class="philosophy-grid">
+      {philosophy.map(([title,detail],i) => { const Icon=philosophyIcons[i]; return (
+        <article class="principle" style={`--item-accent:${colors[i]}`}>
+          <span class="icon-tile"><Icon size={23} aria-hidden="true" /></span><div><h3>{title}</h3><p>{detail}</p></div>
         </article>
-      ))}
+      ); })}
+    </div>
+    <p class="motto">Ten years of experience, and still a beginner at something new.</p>
+  </section>
+  <section id="expertise" class="portfolio-section">
+    <SectionHeading number="03" label="Technical expertise" title="My engineering toolkit" accent="var(--blue)" />
+    <div class="card-grid">
+      {expertise.map((item,i) => { const Icon=expertiseIcons[i]; return (
+        <article class="panel" style={`--item-accent:${colors[i]}`}><Icon size={28} aria-hidden="true" /><h3>{item.title}</h3><p>{item.detail}</p><TagList tags={item.skills} accent={colors[i]} />{item.previousSkills && <div class="previous-skills"><p class="small">Previously worked with</p><TagList tags={item.previousSkills} accent="var(--muted)" /></div>}</article>
+      ); })}
     </div>
   </section>
-  <p class="preview-note">Foundation preview · full portfolio content and navigation will follow in the next implementation phase.</p>
+  <section id="domains" class="portfolio-section">
+    <SectionHeading number="04" label="Domain experience" title="Different industries. Shared engineering principles." accent="var(--amber)" />
+    <div class="card-grid">
+      {domains.map(([title,detail],i) => { const Icon=domainIcons[i]; return (
+        <article class="panel" style={`--item-accent:${colors[i]}`}><Icon size={28} aria-hidden="true" /><h3>{title}</h3><p>{detail}</p></article>
+      ); })}
+    </div>
+    <article class="panel domain-note" style="--item-accent:var(--orange)"><Compass size={28} aria-hidden="true" /><h3>Domain-agnostic by mindset</h3><p>I enjoy understanding unfamiliar business domains and applying established engineering principles to new challenges.</p><p class="small">Areas I'm curious about, rather than claims of industry experience:</p><TagList tags={interests} accent="var(--orange)" /></article>
+  </section>
+  <section id="experience" class="portfolio-section">
+    <SectionHeading number="05" label="Career journey" title="A decade of engineering" accent="var(--purple)" />
+    <ol class="timeline">
+      {experience.map((item,i) => <li style={`--item-accent:${colors[i]}`}><div class="timeline-head"><h3>{item.company}</h3><span>{item.period}</span></div><p class="role-label">{item.role}</p><p class="domain-label">{item.domain}</p><ul class="career-details">{item.details.map(detail => <li>{detail}</li>)}</ul><TagList tags={item.skills} accent={colors[i]} /></li>)}
+    </ol>
+  </section>
+  <section id="projects" class="portfolio-section">
+    <SectionHeading number="06" label="Open source" title="Open-source projects &amp; contributions" />
+    <div class="project-grid">
+      {projects.map((item,i) => { const Icon=projectIcons[i]; return (
+        <article class="panel" style={`--item-accent:${colors[i]}`}><div class="project-icon"><Icon size={28} aria-hidden="true" />{item.url && <a href={item.url} aria-label={`View ${item.title}`}><ArrowUpRight size={21} aria-hidden="true" /></a>}</div><h3>{item.title}</h3><p>{item.description}</p><TagList tags={item.tags} accent={colors[i]} /></article>
+      ); })}
+    </div>
+  </section>
+  <section id="ai-lab" class="portfolio-section">
+    <SectionHeading number="07" label="The AI Lab" title="From backend systems to intelligent systems." accent="var(--purple)" />
+    <div class="ai-panel">
+      <LabActivity />
+      <p class="lead">Bringing production software engineering principles to LLM-powered applications through hands-on learning.</p>
+      <div class="card-grid">
+        <div><h3>Experiments so far</h3><ul class="ai-list">{ai.completed.map(item => <li><CheckCircle size={18} aria-hidden="true" />{item}</li>)}</ul></div>
+        <div><h3>Exploring next</h3><ul class="ai-list upcoming">{ai.next.map(item => <li><CircleDashed size={18} aria-hidden="true" />{item}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+  <section id="writing" class="portfolio-section">
+    <SectionHeading number="08" label="Technical writing" title="Notes from an engineer" accent="var(--blue)" />
+    <p class="muted">Experiments, discoveries and lessons worth sharing.</p>
+    {writing.map(item => <article class="panel writing-panel" style="--item-accent:var(--accent)"><TagList tags={item.tags} /><h3><a href={item.url}>{item.title} <ArrowUpRight size={17} aria-hidden="true" /></a></h3><p>{item.description}</p></article>)}
+  </section>
 </BaseLayout>
 <style>
-  .hero { background: var(--hero); padding: clamp(1.5rem, 6vw, 4rem); border-radius: 1.5rem; border: 1px solid var(--border); margin-bottom: 3rem; }
-  .eyebrow { color: var(--accent); font-weight: 650; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
-  h1 { font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.1; margin: .6rem 0; color: var(--blue); }
-  h2 { line-height: 1.3; }
-  .hero h2 { font-size: clamp(1.15rem, 3vw, 1.6rem); }
-  .hero p:not(.eyebrow), .card p, .preview-note { color: var(--muted); }
-  .location { font-size: .9rem; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .card { padding: 1.5rem; border: 1px solid var(--border); border-top: 3px solid var(--card-accent); border-radius: 1rem; background: var(--panel); }
-  .card h3 { color: var(--card-accent); margin: .6rem 0; }
-  .card p { margin-bottom: 0; }
-  .preview-note { font-size: .875rem; margin-top: 2rem; }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+.portfolio-section { padding-block:3rem; border-bottom:1px solid var(--border); scroll-margin-top:5rem; }
+.lead { font-size:1.1rem; max-width:75ch; color:var(--text); }
+.muted,.panel p,.principle p,.timeline .career-details { color:var(--muted); }
+.card-grid,.philosophy-grid,.project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.panel { border:1px solid var(--border); border-top:3px solid var(--item-accent); padding:1.4rem; border-radius:1rem; background:var(--panel); min-width:0; }
+.panel > svg,.project-icon > svg { color:var(--item-accent); }
+h3 { margin:.65rem 0 .35rem; font-size:1.1rem; line-height:1.4; }
+.panel h3 { color:var(--item-accent); }.panel p,.principle p { margin:.35rem 0; }
+.principle { display:flex; align-items:flex-start; gap:.85rem; padding:.7rem 0; }.principle h3{margin:0}
+.icon-tile { flex:none; display:grid; place-items:center; width:46px; height:46px; border-radius:.8rem; color:var(--item-accent); background:var(--panel);background:color-mix(in srgb,var(--item-accent) 12%,var(--panel)); }
+.motto { border-left:3px solid var(--orange); padding:1rem 1.25rem; background:var(--panel); border-radius:0 .8rem .8rem 0; color:var(--orange); font-style:italic; margin:1.2rem 0 0; }
+.domain-note { margin-top:1rem; }.small{font-size:.8rem}
+.timeline { list-style:none; padding:0 0 0 1.3rem; margin:0; border-left:2px solid var(--border); }
+.timeline > li { position:relative; padding:0 0 2rem .7rem; }.timeline > li:last-child{padding-bottom:0}
+.timeline > li::before { content:''; position:absolute; top:.5rem; left:-1.72rem; width:12px; height:12px; border-radius:50%; background:var(--item-accent); box-shadow:0 0 0 4px var(--bg); }
+.timeline-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem 1rem; }.timeline-head h3{margin:0;font-size:1.35rem}.timeline-head span{color:var(--item-accent);font-size:.85rem}
+.domain-label { margin:.25rem 0; font-weight:600; }.timeline .career-details {padding-left:1.1rem;margin:.5rem 0}
+.project-icon {display:flex;justify-content:space-between;align-items:center}.project-icon a{color:var(--item-accent);display:grid;place-items:center;width:44px;height:44px}
+.ai-panel {padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--border);border:1px solid color-mix(in srgb,var(--purple) 40%,var(--border));border-radius:1.2rem;background:var(--panel);background:color-mix(in srgb,var(--purple) 8%,var(--panel));}
+.ai-list {list-style:none;margin:.7rem 0 0;padding:0}.ai-list li{display:flex;align-items:center;gap:.6rem;margin:.65rem 0;color:var(--muted)}.ai-list svg{flex:none;color:var(--accent)}.upcoming svg{color:var(--purple)}
+.writing-panel h3 a{display:inline-flex;align-items:center;gap:.5rem;color:var(--text)}.writing-panel h3 a:hover{color:var(--accent)}
+@media(max-width:760px){.project-grid{grid-template-columns:1fr}.portfolio-section{padding-block:2.3rem}}
+@media(max-width:540px){.card-grid,.philosophy-grid{grid-template-columns:1fr}.panel{padding:1.15rem}}
+.role-label {color:var(--item-accent);font-weight:650;margin:.3rem 0;} .previous-skills {margin-top:1rem;border-top:1px solid var(--border);padding-top:.65rem;}
+.about-section {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.43fr);gap:clamp(1rem,4vw,3rem);align-items:center}
+@media(max-width:760px){.about-section{grid-template-columns:1fr;gap:0}}
 </style>

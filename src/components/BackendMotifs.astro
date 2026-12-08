@@ -1,0 +1,44 @@
+<div class="backend-motifs" aria-hidden="true">
+  <svg class="motif terminal" viewBox="0 0 240 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="22" y="29" width="196" height="142" rx="13"/>
+    <path d="M22 57h196"/>
+    <circle cx="38" cy="43" r="2"/><circle cx="49" cy="43" r="2"/><circle cx="60" cy="43" r="2"/>
+    <path d="m43 81 12 11-12 11m22 0h29M43 122h83m-83 16h110" />
+    <path d="M151 82h42m-30 14h30m-39 14h39" opacity=".45"/>
+
+  </svg>
+  <svg class="motif api" viewBox="0 0 240 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="86" r="60"/>
+    <path d="M101 56c-13 0-14 8-14 17s-3 13-11 13c8 0 11 4 11 13s1 17 14 17m38-60c13 0 14 8 14 17s3 13 11 13c-8 0-11 4-11 13s-1 17-14 17"/>
+    <circle cx="110" cy="86" r="1.6" fill="currentColor"/><circle cx="120" cy="86" r="1.6" fill="currentColor"/><circle cx="130" cy="86" r="1.6" fill="currentColor"/>
+    <path d="M41 148h158" opacity=".4"/>
+
+  </svg>
+  <svg class="motif database" viewBox="0 0 240 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="120" cy="43" rx="47" ry="17"/>
+    <path d="M73 43v71c0 23 94 23 94 0V43M73 66c0 23 94 23 94 0M73 89c0 23 94 23 94 0"/>
+    <path d="M120 131v23M40 154h160M40 154v11m160-11v11"/>
+    <rect x="26" y="165" width="28" height="16" rx="3"/><rect x="186" y="165" width="28" height="16" rx="3"/>
+    <circle cx="120" cy="154" r="5" fill="currentColor"/>
+
+  </svg>
+  <svg class="motif services" viewBox="0 0 240 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="84" y="21" width="72" height="35" rx="7"/><path d="M98 34h32m-32 10h20"/><circle cx="143" cy="39" r="2"/>
+    <path d="M120 56v28M50 84h140M50 84v22m70-22v22m70-22v22"/>
+    <rect x="25" y="106" width="50" height="41" rx="6"/><rect x="95" y="106" width="50" height="41" rx="6"/><rect x="165" y="106" width="50" height="41" rx="6"/>
+    <path d="M36 118h28m-28 9h20m70-9h8m-28 0h12m-12 9h28m42-9h28m-28 9h20"/>
+    <path d="M50 147v15m70-15v15m70-15v15M50 162h140" opacity=".6"/>
+
+  </svg>
+</div>
+<style>
+.backend-motifs { position:relative; isolation:isolate; width:100%; max-width:260px; aspect-ratio:6/5; justify-self:center; pointer-events:none; }
+.motif {position:absolute; inset:0; width:100%; height:100%; opacity:0; animation:motif-cycle 24s linear infinite; }
+.terminal {color:var(--accent);animation-delay:0s}
+.api {color:var(--accent);animation-delay:6s}
+.database {color:var(--amber);animation-delay:12s}
+.services {color:var(--blue);animation-delay:18s}
+@keyframes motif-cycle {0%{opacity:0;transform:translateY(4px)} 4.1667%,20.8333%{opacity:.38;transform:translateY(0)} 25%,100%{opacity:0;transform:translateY(4px)}}
+@media(max-width:760px){.backend-motifs{display:none}}
+@media(prefers-reduced-motion:reduce){.motif{animation:none;opacity:0}.terminal{opacity:.38}}
+</style>

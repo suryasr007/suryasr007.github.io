@@ -1,0 +1,13 @@
+---
+interface Props { number: string; label: string; title: string; accent?: string; }
+const { number, label, title, accent = 'var(--accent)' } = Astro.props;
+---
+<div class="section-heading" style={`--section-accent: ${accent}`}>
+  <p class="eyebrow">{number} / {label}</p>
+  <h2>{title}</h2>
+</div>
+<style>
+  .section-heading { margin-bottom: 1.6rem; }
+  .eyebrow { color: var(--section-accent); font-size: .78rem; letter-spacing: .14em; font-weight: 750; text-transform: uppercase; margin: 0 0 .45rem; }
+  h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.2; margin: 0; letter-spacing: -.025em; }
+</style>

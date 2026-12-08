@@ -22,3 +22,5 @@ jobs:
           if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
       - run: npm run check
       - run: npm run build
+      - name: Check performance budget
+        run: node scripts/check-performance.mjs

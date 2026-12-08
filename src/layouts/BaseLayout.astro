@@ -1,11 +1,10 @@
 ---
 import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
-interface Props {
-  title: string;
-  description: string;
-}
+import FloatingContact from '../components/FloatingContact.astro';
+interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
+const links = [['About','about'],['Expertise','expertise'],['Domains','domains'],['Experience','experience'],['Projects','projects'],['AI Lab','ai-lab'],['Writing','writing']];
 ---
 <!doctype html>
 <html lang="en">
@@ -16,15 +15,11 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <script is:inline>
       (() => {
-        try {
-          const saved = localStorage.getItem('theme');
-          document.documentElement.dataset.theme =
-            saved === 'light' || saved === 'dark' ? saved :
-            matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        } catch {
-          document.documentElement.dataset.theme =
-            matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
+        let saved;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved :
+          matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       })();
     </script>
   </head>
@@ -32,9 +27,37 @@ const { title, description } = Astro.props;
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header shell">
       <a class="brand" href="/">surya<span>.dev</span></a>
+      <nav aria-label="Main navigation">{links.map(([label,id]) => <a href={`/#${id}`}>{label}</a>)}</nav>
       <ThemeToggle />
     </header>
     <main id="main" class="shell"><slot /></main>
-    <footer class="shell site-footer">Surya Teja Valluri · Engineer. Builder. Lifelong learner.</footer>
+    <FloatingContact />
+    <script is:inline>
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            entry.target.classList.toggle('offscreen-motion', !entry.isIntersecting);
+          });
+        });
+        document.querySelectorAll('.backend-motifs, .lab-activity').forEach(function(el) {
+          el.classList.add('offscreen-motion');
+          observer.observe(el);
+        });
+      }
+    </script>
+    <footer class="shell site-footer">
+      <a class="brand" href="/">surya<span>.dev</span></a>
+      <p>Engineer. Builder. Lifelong learner.</p>
+      <p>© {new Date().getFullYear()} Surya Teja Valluri · Crafted with curiosity and a little bit of AI.</p>
+    </footer>
   </body>
 </html>
+<style>
+.site-header { gap:1rem; flex-wrap:wrap; }
+nav { display:flex; flex-wrap:wrap; gap:.35rem 1rem; justify-content:center; }
+nav a { color:var(--muted); text-decoration:none; font-size:.85rem; padding:.3rem 0; }
+nav a:hover { color:var(--accent); text-decoration:underline; }
+.site-footer { text-align:center; border-top:0; margin-top:0; padding-bottom:5rem; }
+.site-footer p { margin:.4rem 0; }
+@media(max-width:760px){nav{order:3;width:100%;justify-content:flex-start;gap:.45rem 1rem}.site-header{padding-block:1rem}}
+</style>

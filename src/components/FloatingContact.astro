@@ -1,0 +1,21 @@
+---
+import { Github, Linkedin, Mail, FileText } from 'lucide-astro';
+import { profile } from '../data/portfolio.json';
+const links = [
+  { label: 'GitHub', url: profile.github, icon: Github, color: 'var(--text)' },
+  { label: 'LinkedIn', url: profile.linkedin, icon: Linkedin, color: 'var(--blue)' },
+  { label: 'Email', url: profile.email ? `mailto:${profile.email}` : null, icon: Mail, color: 'var(--accent)' },
+  { label: 'Résumé', url: profile.resume, icon: FileText, color: 'var(--purple)' },
+];
+---
+<aside class="contact-dock" aria-label="Professional links">
+  {links.map(({label,url,icon:Icon,color}) => url && (
+    <a href={url} aria-label={label} title={label} style={`--icon-color: ${color}`}><Icon size={21} aria-hidden="true" /></a>
+  ))}
+</aside>
+<style>
+.contact-dock { position:fixed; z-index:20; right:1rem; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:.25rem; background:var(--panel); border:1px solid var(--border); padding:.35rem; border-radius:1rem; box-shadow:0 8px 30px #0002; }
+a { width:44px; height:44px; display:grid; place-items:center; border-radius:.6rem; color:var(--icon-color); }
+a:hover { background:var(--panel);background:color-mix(in srgb,var(--icon-color) 12%,var(--panel)); }
+@media(max-width:1220px) { .contact-dock { top:auto; bottom:calc(.7rem + env(safe-area-inset-bottom)); right:1rem; transform:none; flex-direction:row; } }
+</style>

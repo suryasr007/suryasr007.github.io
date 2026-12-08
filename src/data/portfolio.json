@@ -1,0 +1,222 @@
+{
+  "profile": {
+    "name": "Surya Teja Valluri",
+    "title": "Senior Backend Engineer (Python)",
+    "location": "Hyderabad, India",
+    "intro": "Building reliable systems, solving complex problems and staying curious about what comes next.",
+    "about": "I specialize in backend development, distributed systems and infrastructure automation. Over a decade of engineering, I have worked across diverse domains, translating complex requirements into practical software. Python is my primary language, but my engineering approach is not limited to one language or industry.",
+    "focus": "Currently exploring the intersection of backend engineering and Applied AI.",
+    "github": "https://github.com/suryasr007",
+    "email": "94suryateja@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/suryatejav/",
+    "resume": null
+  },
+  "philosophy": [
+    [
+      "Understand the why",
+      "A working solution is only the beginning. Understanding why it works makes us better engineers."
+    ],
+    [
+      "Keep things simple",
+      "Complexity should be justified by the problem, not introduced by the solution."
+    ],
+    [
+      "Learn by building",
+      "Hands-on experiments, real problems and mistakes are valuable teachers."
+    ],
+    [
+      "Stay curious",
+      "Experience should deepen curiosity, not limit it to familiar technologies or industries."
+    ],
+    [
+      "Progress over perfection",
+      "Build, test, learn, improve and repeat."
+    ]
+  ],
+  "expertise": [
+    {
+      "title": "Backend Engineering",
+      "skills": [
+        "Python",
+        "Django",
+        "REST APIs",
+        "OpenAPI",
+        "TDD"
+      ],
+      "detail": "Reliable APIs and maintainable application services.",
+      "previousSkills": [
+        "PHP",
+        "CodeIgniter",
+        "Pyramid"
+      ]
+    },
+    {
+      "title": "Cloud & DevOps",
+      "skills": [
+        "AWS",
+        "Docker",
+        "Ansible",
+        "AWX",
+        "CI/CD"
+      ],
+      "detail": "Automated infrastructure and delivery workflows."
+    },
+    {
+      "title": "Data & Distributed Systems",
+      "skills": [
+        "PostgreSQL",
+        "Celery",
+        "Redis"
+      ],
+      "detail": "Data access, asynchronous tasks and distributed processing.",
+      "previousSkills": [
+        "MySQL",
+        "SQLAlchemy"
+      ]
+    },
+    {
+      "title": "Applied AI · Learning",
+      "skills": [
+        "LLM APIs",
+        "Inference",
+        "Ollama",
+        "Groq"
+      ],
+      "detail": "Hands-on experiments with intelligent applications."
+    }
+  ],
+  "domains": [
+    [
+      "Media & Entertainment",
+      "Media supply chains, workflow automation and AWS integrations."
+    ],
+    [
+      "Cloud Infrastructure",
+      "Provisioning, configuration management and infrastructure automation."
+    ],
+    [
+      "SaaS Platforms",
+      "API services, GPU-based platforms and distributed applications."
+    ],
+    [
+      "IT Operations",
+      "Enterprise automation, DNS management and operational tooling."
+    ]
+  ],
+  "interests": [
+    "FinTech",
+    "Healthcare",
+    "E-commerce",
+    "AI products",
+    "Emerging technologies"
+  ],
+  "experience": [
+    {
+      "company": "ValueLabs LLP",
+      "role": "Lead Developer",
+      "period": "November 2021 – Present",
+      "domain": "Media & Entertainment",
+      "details": [
+        "Backend engineering for media order management systems.",
+        "Configuration-driven media processing and workflow automation.",
+        "Cloud migration and event-driven integrations.",
+        "Data processing and analytics pipelines.",
+        "Technical design and code reviews."
+      ],
+      "skills": [
+        "Python",
+        "Django",
+        "AWS",
+        "SDVI Rally",
+        "SQL",
+        "Pandas"
+      ]
+    },
+    {
+      "company": "Niteo GmbH",
+      "role": "Python Developer · Remote",
+      "period": "July 2019 – October 2021",
+      "domain": "SaaS & Cloud Platforms",
+      "details": [
+        "RESTful API development for GPU-based SaaS platforms.",
+        "Distributed task processing and monitoring.",
+        "API authentication and access management.",
+        "Database optimization and automated deployment workflows."
+      ],
+      "skills": [
+        "Python",
+        "Pyramid",
+        "Celery",
+        "Redis",
+        "PostgreSQL",
+        "SQLAlchemy"
+      ]
+    },
+    {
+      "company": "Tech Mahindra",
+      "role": "Software Engineer",
+      "period": "September 2016 – July 2019",
+      "domain": "Infrastructure & IT Operations",
+      "details": [
+        "Enterprise infrastructure and server automation.",
+        "Led a small team developing DNS management automation.",
+        "Developed an IT Operations Dashboard using PHP and CodeIgniter.",
+        "Configuration management across multiple operating systems.",
+        "Automated server maintenance and user account management."
+      ],
+      "skills": [
+        "Python",
+        "PHP",
+        "CodeIgniter",
+        "Ansible",
+        "AWX",
+        "Linux",
+        "Bash"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Random Password Generator",
+      "description": "Open-source Python package for password generation.",
+      "tags": [
+        "Python",
+        "Open source"
+      ],
+      "url": "https://github.com/suryasr007/random-password-generator"
+    },
+    {
+      "title": "Automated Review App Testing",
+      "description": "An open-source GitHub Action developed during my time at Niteo to automate validation of live review deployments in pull request workflows.",
+      "tags": [
+        "GitHub Actions",
+        "Heroku",
+        "Open source"
+      ],
+      "url": "https://niteo.co/blog/staging-like-its-2020"
+    }
+  ],
+  "ai": {
+    "completed": [
+      "Local and cloud LLM inference",
+      "Streaming API responses",
+      "Reasoning effort and token analysis"
+    ],
+    "next": [
+      "Retrieval-augmented generation",
+      "Tool calling and AI agents",
+      "Production AI systems"
+    ]
+  },
+  "writing": [
+    {
+      "title": "Staging like it's 2020",
+      "description": "Automating staging environments and deployment workflows.",
+      "url": "https://niteo.co/blog/staging-like-its-2020",
+      "tags": [
+        "CI/CD",
+        "Engineering"
+      ]
+    }
+  ]
+}
