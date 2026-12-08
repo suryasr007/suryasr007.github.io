@@ -17,7 +17,7 @@ export const topicLabel = (topic: string) => topic.split('-').map(word => ({
 }[word as 'ai' | 'llm' | 'dsa' | 'api' | 'cicd' | 'aws'] ?? word.charAt(0).toUpperCase() + word.slice(1))).join(' ');
 export const formatDate = (date: Date) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
 export function readingTime(body = '') {
-  const text = body.replace(/![[^]]*]([^)]*)/g, '').replace(/[([^]]*)]([^)]*)/g, '$1');
+  const text = body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
   return Math.max(1, Math.ceil(text.trim().split(/\s+/).filter(Boolean).length / 200));
 }
 export function topics(entries: Post[], kind: 'category' | 'tag') {
