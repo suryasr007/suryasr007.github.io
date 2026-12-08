@@ -32,7 +32,7 @@ const projectIcons = [Package, Workflow, Server];
     <SectionHeading number="03" label="Technical expertise" title="My engineering toolkit" accent="var(--blue)" />
     <div class="card-grid">
       {expertise.map((item,i) => { const Icon=expertiseIcons[i]; return (
-        <article class="panel" style={`--item-accent:${colors[i]}`}><Icon size={28} aria-hidden="true" /><h3>{item.title}</h3><p>{item.detail}</p><TagList tags={item.skills} accent={colors[i]} /></article>
+        <article class="panel" style={`--item-accent:${colors[i]}`}><Icon size={28} aria-hidden="true" /><h3>{item.title}</h3><p>{item.detail}</p><TagList tags={item.skills} accent={colors[i]} />{item.previousSkills && <div class="previous-skills"><p class="small">Previously worked with</p><TagList tags={item.previousSkills} accent="var(--muted)" /></div>}</article>
       ); })}
     </div>
   </section>
@@ -48,7 +48,7 @@ const projectIcons = [Package, Workflow, Server];
   <section id="experience" class="portfolio-section">
     <SectionHeading number="05" label="Career journey" title="A decade of engineering" accent="var(--purple)" />
     <ol class="timeline">
-      {experience.map((item,i) => <li style={`--item-accent:${colors[i]}`}><div class="timeline-head"><h3>{item.company}</h3><span>{item.period}</span></div><p class="domain-label">{item.domain}</p><ul>{item.details.map(detail => <li>{detail}</li>)}</ul></li>)}
+      {experience.map((item,i) => <li style={`--item-accent:${colors[i]}`}><div class="timeline-head"><h3>{item.company}</h3><span>{item.period}</span></div><p class="role-label">{item.role}</p><p class="domain-label">{item.domain}</p><ul class="career-details">{item.details.map(detail => <li>{detail}</li>)}</ul><TagList tags={item.skills} accent={colors[i]} /></li>)}
     </ol>
   </section>
   <section id="projects" class="portfolio-section">
@@ -94,11 +94,12 @@ h3 { margin:.65rem 0 .35rem; font-size:1.1rem; line-height:1.4; }
 .timeline > li { position:relative; padding:0 0 2rem .7rem; }.timeline > li:last-child{padding-bottom:0}
 .timeline > li::before { content:''; position:absolute; top:.5rem; left:-1.72rem; width:12px; height:12px; border-radius:50%; background:var(--item-accent); box-shadow:0 0 0 4px var(--bg); }
 .timeline-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem 1rem; }.timeline-head h3{margin:0;font-size:1.35rem}.timeline-head span{color:var(--item-accent);font-size:.85rem}
-.domain-label { margin:.25rem 0; font-weight:600; }.timeline ul {padding-left:1.1rem;margin:.5rem 0}
+.domain-label { margin:.25rem 0; font-weight:600; }.timeline .career-details {padding-left:1.1rem;margin:.5rem 0}
 .project-icon {display:flex;justify-content:space-between;align-items:center}.project-icon a{color:var(--item-accent);display:grid;place-items:center;width:44px;height:44px}
 .ai-panel {padding:clamp(1.2rem,3vw,2rem);border:1px solid color-mix(in srgb,var(--purple) 40%,var(--border));border-radius:1.2rem;background:color-mix(in srgb,var(--purple) 8%,var(--panel));}.ai-panel > svg{color:var(--purple)}
 .ai-list {list-style:none;margin:.7rem 0 0;padding:0}.ai-list li{display:flex;align-items:center;gap:.6rem;margin:.65rem 0;color:var(--muted)}.ai-list svg{flex:none;color:var(--accent)}.upcoming svg{color:var(--purple)}
 .writing-panel h3 a{display:inline-flex;align-items:center;gap:.5rem;color:var(--text)}.writing-panel h3 a:hover{color:var(--accent)}
 @media(max-width:760px){.project-grid{grid-template-columns:1fr}.portfolio-section{padding-block:2.3rem}}
 @media(max-width:540px){.card-grid,.philosophy-grid{grid-template-columns:1fr}.panel{padding:1.15rem}}
+.role-label {color:var(--item-accent);font-weight:650;margin:.3rem 0;} .previous-skills {margin-top:1rem;border-top:1px solid var(--border);padding-top:.65rem;}
 </style>

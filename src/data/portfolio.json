@@ -44,7 +44,11 @@
         "OpenAPI",
         "TDD"
       ],
-      "detail": "Reliable APIs and maintainable application services."
+      "detail": "Reliable APIs and maintainable application services. Previously worked with PHP and CodeIgniter.",
+      "previousSkills": [
+        "PHP",
+        "CodeIgniter"
+      ]
     },
     {
       "title": "Cloud & DevOps",
@@ -107,33 +111,66 @@
   "experience": [
     {
       "company": "ValueLabs LLP",
-      "period": "From November 2021",
+      "role": "Lead Developer",
+      "period": "November 2021 – Present",
       "domain": "Media & Entertainment",
       "details": [
-        "Django backend development for a media supply chain platform.",
-        "Automated workflows for SDVI Rally.",
-        "Integrated AWS services including EC2, S3, Glue, Athena and QuickSight."
+        "Backend engineering for media order management systems.",
+        "Configuration-driven media processing and workflow automation.",
+        "Cloud migration and event-driven integrations.",
+        "Data processing and analytics pipelines.",
+        "Technical design and code reviews."
+      ],
+      "skills": [
+        "Python",
+        "Django",
+        "AWS",
+        "SDVI Rally",
+        "SQL",
+        "Pandas"
       ]
     },
     {
       "company": "Niteo GmbH",
-      "period": "From July 2019",
+      "role": "Python Developer · Remote",
+      "period": "July 2019 – October 2021",
       "domain": "SaaS & Cloud Platforms",
       "details": [
-        "Built REST APIs for GPU-backed SaaS using Pyramid, Celery and Redis.",
-        "Implemented limited-access collaborator API keys.",
-        "Automated review app validation, monitored task queues and optimized SQL queries.",
-        "Automated AWS EC2 scaling using Lambda."
+        "RESTful API development for GPU-based SaaS platforms.",
+        "Distributed task processing and monitoring.",
+        "API authentication and access management.",
+        "Database optimization and automated deployment workflows."
+      ],
+      "skills": [
+        "Python",
+        "Pyramid",
+        "Celery",
+        "Redis",
+        "PostgreSQL",
+        "SQLAlchemy"
       ]
     },
     {
       "company": "Tech Mahindra",
+      "role": "Software Engineer",
       "period": "September 2016 – July 2019",
       "domain": "Infrastructure & IT Operations",
       "details": [
-        "Led a small team automating DNS record management.",
-        "Automated server decommissioning and Unix account creation.",
-        "Implemented configuration management with Ansible and AWX."
+        "Enterprise infrastructure and server automation.",
+        "Led a small team developing DNS management automation.",
+        "Developed an IT Operations Dashboard using PHP and CodeIgniter.",
+        "Configuration management across multiple operating systems.",
+        "Automated server maintenance and user account management."
+      ],
+      "skills": [
+        "Python",
+        "PHP",
+        "CodeIgniter",
+        "Ansible",
+        "AWX",
+        "Linux",
+        "Bash",
+        "Infoblox"
       ]
     }
   ],
