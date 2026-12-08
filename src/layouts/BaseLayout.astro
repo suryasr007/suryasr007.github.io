@@ -12,6 +12,7 @@ const links = [['About','about'],['Expertise','expertise'],['Domains','domains']
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="Engineering notes" href="/rss.xml" />
     <title>{title}</title>
     <script is:inline>
       (() => {
@@ -26,8 +27,8 @@ const links = [['About','about'],['Expertise','expertise'],['Domains','domains']
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header shell">
-      <a class="brand" href="/">surya<span>.dev</span></a>
-      <nav aria-label="Main navigation">{links.map(([label,id]) => <a href={`/#${id}`}>{label}</a>)}</nav>
+      <a class="brand" href="/">surya_teja<span>()</span></a>
+      <nav aria-label="Main navigation">{links.map(([label,id]) => <a href={`/#${id}`}>{label}</a>)}<a href="/blog/">Blog</a></nav>
       <ThemeToggle />
     </header>
     <main id="main" class="shell"><slot /></main>
@@ -46,7 +47,7 @@ const links = [['About','about'],['Expertise','expertise'],['Domains','domains']
       }
     </script>
     <footer class="shell site-footer">
-      <a class="brand" href="/">surya<span>.dev</span></a>
+      <a class="brand" href="/">surya_teja<span>()</span></a>
       <p>Engineer. Builder. Lifelong learner.</p>
       <p>© {new Date().getFullYear()} Surya Teja Valluri · Crafted with curiosity and a little bit of AI.</p>
     </footer>

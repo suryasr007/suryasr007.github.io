@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
+import { Rss } from 'lucide-astro';
+import { type Post, topics, topicLabel } from '../../lib/blog';
+interface Props { title: string; description: string; entries: Post[]; allEntries: Post[] }
+const { title, description, entries, allEntries } = Astro.props;
+---
+<BaseLayout title={title + ' | Surya Teja Valluri'} description={description}>
+  <div class="blog-head">
+    <p class="eyebrow"><a href="/blog/">Technical writing</a></p>
+    <h1>{title}</h1><p>{description}</p>
+  </div>
+  <div class="blog-grid">
+    <aside class="sidebar">
+      <nav class="filters" aria-label="Article topics">
+        {(['category','tag'] as const).map(kind => <div class="topic-group"><h2>{kind === 'category' ? 'Categories' : 'Tags'}</h2><ul class:list={[kind === 'tag' && 'tag-links']}>{topics(allEntries, kind).map(([name,count]) => <li><a href={`/blog/${kind}/${name}/`} aria-current={Astro.url.pathname === `/blog/${kind}/${name}/` ? 'page' : undefined}>{kind === 'tag' ? '#' + name : topicLabel(name)} <span>({count})</span></a></li>)}</ul></div>)}
+      </nav>
+      <a class="rss-link" href="/rss.xml"><Rss size={18} aria-hidden="true" /> Subscribe via RSS</a>
+    </aside>
+    <section class="article-list" aria-label="Articles">
+      {entries.length ? <div class="articles">{entries.map(post => <PostCard post={post} />)}</div> : <p class="empty">No published articles yet. New engineering notes will appear here.</p>}
+    </section>
+  </div>
+</BaseLayout>
+<style>
+.blog-head {padding:2rem 0 1rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.eyebrow {font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}
+h1 {font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:.5rem 0;color:var(--blue)}
+.blog-head p,.empty {color:var(--muted)}
+.blog-grid {display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:2rem;align-items:start}
+.sidebar {grid-column:2;grid-row:1;position:sticky;top:1.5rem;min-width:0}
+.article-list {grid-column:1;grid-row:1;min-width:0}
+.filters {border:1px solid var(--border);border-radius:.8rem;background:var(--panel);padding:1.1rem}
+.topic-group + .topic-group {border-top:1px solid var(--border);margin-top:1rem;padding-top:1rem}
+.filters h2 {font-size:.9rem;margin:0 0 .6rem}
+.filters ul {list-style:none;padding:0;margin:0;font-size:.85rem}
+.filters li {margin:.3rem 0}
+.filters a {color:var(--muted);text-decoration:none;overflow-wrap:anywhere}
+.filters a:hover,.filters a[aria-current="page"] {color:var(--accent);text-decoration:underline}
+.filters span {font-size:.75rem}
+.tag-links {display:flex;flex-wrap:wrap;gap:.4rem}
+.tag-links a {display:block;border:1px solid var(--border);border-radius:.35rem;padding:.15rem .45rem}
+.rss-link {display:flex;align-items:center;gap:.55rem;color:var(--orange);text-decoration:none;font-size:.85rem;padding:.8rem 0}
+.rss-link:hover {text-decoration:underline}
+.articles {display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+@media(max-width:760px){.blog-grid{grid-template-columns:1fr;gap:1rem}.sidebar{position:static;grid-column:1;grid-row:1}.article-list{grid-column:1;grid-row:2}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.topic-group + .topic-group{border-top:0;margin-top:0;padding-top:0}}
+@media(max-width:420px){.filters{grid-template-columns:1fr}}
+</style>
