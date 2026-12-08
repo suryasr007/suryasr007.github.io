@@ -1,8 +1,9 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://suryasr007.github.io',
+  site: 'https://iamsuryateja.dev',
   output: 'static',
+  trailingSlash: 'always',
   compressHTML: true,
   markdown: { shikiConfig: { theme: 'github-dark' } },
   build: { inlineStylesheets: 'auto' },

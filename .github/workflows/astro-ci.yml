@@ -17,10 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          cache: npm
+      - run: npm ci
       - run: npm run check
       - run: npm run build
       - name: Check performance budget
         run: node scripts/check-performance.mjs
+      - run: node scripts/check-production.mjs

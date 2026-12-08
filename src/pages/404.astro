@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found | Surya Teja Valluri" description="This page could not be found." noindex>
+  <section class="missing">
+    <p class="code">404</p><h1>Looks like a missing route.</h1>
+    <p>The page may have moved, or the URL may be incorrect.</p>
+    <a href="/">Back to portfolio</a> · <a href="/blog/">Engineering notes</a>
+  </section>
+</BaseLayout>
+<style>
+.missing {padding:4rem 0;text-align:center}.code{font-size:clamp(3rem,10vw,6rem);font-weight:750;color:var(--purple);margin:0}.missing p:not(.code){color:var(--muted)}
+</style>
