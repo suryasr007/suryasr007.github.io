@@ -184,6 +184,16 @@
         "Open source"
       ],
       "url": "https://github.com/suryasr007/random-password-generator"
+    },
+    {
+      "title": "Automated Review App Testing",
+      "description": "An open-source GitHub Action developed during my time at Niteo to automate validation of live review deployments in pull request workflows.",
+      "tags": [
+        "GitHub Actions",
+        "Heroku",
+        "Open source"
+      ],
+      "url": "https://niteo.co/blog/staging-like-its-2020"
     }
   ],
   "ai": {
