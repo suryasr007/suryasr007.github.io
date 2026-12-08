@@ -39,15 +39,15 @@
       "skills": [
         "Python",
         "Django",
-        "Pyramid",
         "REST APIs",
         "OpenAPI",
         "TDD"
       ],
-      "detail": "Reliable APIs and maintainable application services. Previously worked with PHP and CodeIgniter.",
+      "detail": "Reliable APIs and maintainable application services.",
       "previousSkills": [
         "PHP",
-        "CodeIgniter"
+        "CodeIgniter",
+        "Pyramid"
       ]
     },
     {
@@ -67,10 +67,12 @@
         "PostgreSQL",
         "MySQL",
         "Celery",
-        "Redis",
-        "SQLAlchemy"
+        "Redis"
       ],
-      "detail": "Data access, asynchronous tasks and distributed processing."
+      "detail": "Data access, asynchronous tasks and distributed processing.",
+      "previousSkills": [
+        "SQLAlchemy"
+      ]
     },
     {
       "title": "Applied AI · Learning",
@@ -169,8 +171,7 @@
         "Ansible",
         "AWX",
         "Linux",
-        "Bash",
-        "Infoblox"
+        "Bash"
       ]
     }
   ],
