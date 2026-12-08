@@ -65,12 +65,12 @@
       "title": "Data & Distributed Systems",
       "skills": [
         "PostgreSQL",
-        "MySQL",
         "Celery",
         "Redis"
       ],
       "detail": "Data access, asynchronous tasks and distributed processing.",
       "previousSkills": [
+        "MySQL",
         "SQLAlchemy"
       ]
     },
