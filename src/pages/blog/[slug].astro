@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { posts, type Post, formatDate, readingTime, topicLabel } from '../../lib/blog';
+import '../../styles/article.css';
+export async function getStaticPaths() {
+  return (await posts()).map(post => ({ params: { slug: post.data.slug }, props: { post } }));
+}
+interface Props { post: Post }
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const { data } = post;
+---
+<BaseLayout title={data.title + ' | Surya Teja Valluri'} description={data.description}>
+  <article class="article">
+    <a href="/blog/">← All articles</a>
+    {data.draft && <p class="draft-note">Draft · local preview only</p>}
+    <header>
+      <p class="article-meta"><a href={`/blog/category/${data.category}/`}>{topicLabel(data.category)}</a> · <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time> · {readingTime(post.body)} min read</p>
+      <h1>{data.title}</h1>
+      <p class="dek">{data.description}</p>
+      {data.updatedAt && <p class="article-meta">Updated <time datetime={data.updatedAt.toISOString()}>{formatDate(data.updatedAt)}</time></p>}
+      <ul class="article-tags">{data.tags.map(tag => <li><a href={`/blog/tag/${tag}/`}>{topicLabel(tag)}</a></li>)}</ul>
+    </header>
+    {data.cover && <Image src={data.cover} alt={data.coverAlt!} width={960} format="webp" loading="eager" class="article-cover" />}
+    {headings.some(h => h.depth === 2 || h.depth === 3) && <nav class="article-toc" aria-label="On this page"><h2>On this page</h2><ul>{headings.filter(h => h.depth === 2 || h.depth === 3).map(h => <li class:list={[h.depth === 3 && 'nested']}><a href={'#' + h.slug}>{h.text}</a></li>)}</ul></nav>}
+    <div class="prose"><Content /></div>
+    <footer><a href="/blog/">← Back to engineering notes</a></footer>
+  </article>
+</BaseLayout>

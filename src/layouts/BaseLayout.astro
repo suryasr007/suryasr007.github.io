@@ -12,6 +12,7 @@ const links = [['About','about'],['Expertise','expertise'],['Domains','domains']
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="Engineering notes" href="/rss.xml" />
     <title>{title}</title>
     <script is:inline>
       (() => {
@@ -27,7 +28,7 @@ const links = [['About','about'],['Expertise','expertise'],['Domains','domains']
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header shell">
       <a class="brand" href="/">surya<span>.dev</span></a>
-      <nav aria-label="Main navigation">{links.map(([label,id]) => <a href={`/#${id}`}>{label}</a>)}</nav>
+      <nav aria-label="Main navigation">{links.map(([label,id]) => <a href={`/#${id}`}>{label}</a>)}<a href="/blog/">Blog</a></nav>
       <ThemeToggle />
     </header>
     <main id="main" class="shell"><slot /></main>

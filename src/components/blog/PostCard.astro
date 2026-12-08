@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { type Post, formatDate, postUrl, readingTime, topicLabel } from '../../lib/blog';
+interface Props { post: Post }
+const { post } = Astro.props;
+const { data } = post;
+---
+<article class="post-card">
+  {data.cover && <a class="cover-link" href={postUrl(post)} aria-hidden="true" tabindex="-1"><Image src={data.cover} alt="" width={640} format="webp" loading="lazy" /></a>}
+  <div class="post-body">
+    <p class="meta"><a href={`/blog/category/${data.category}/`}>{topicLabel(data.category)}</a> · <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time> · {readingTime(post.body)} min read</p>
+    <h2><a href={postUrl(post)}>{data.title}</a>{data.draft && <span class="draft">Draft</span>}</h2>
+    <p>{data.description}</p>
+    <ul class="topics">{data.tags.map(tag => <li><a href={`/blog/tag/${tag}/`}>{topicLabel(tag)}</a></li>)}</ul>
+  </div>
+</article>
+<style>
+.post-card {background:var(--panel);border:1px solid var(--border);border-radius:1rem;overflow:hidden}
+.post-body {padding:1.25rem}
+.cover-link {display:block}.cover-link img {display:block;width:100%;height:auto}
+.meta {font-size:.8rem;color:var(--muted);margin:0}
+h2 {font-size:1.3rem;line-height:1.35;margin:.55rem 0}
+h2 a {color:var(--text);text-decoration:none}h2 a:hover {color:var(--accent);text-decoration:underline}
+p {color:var(--muted)}
+.topics {display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0}
+.topics a,.draft {font-size:.75rem;border:1px solid var(--border);border-radius:.35rem;padding:.15rem .5rem;color:var(--accent)}
+.draft {margin-left:.5rem;color:var(--orange)}
+</style>

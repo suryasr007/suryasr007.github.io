@@ -1,0 +1,15 @@
+---
+import BlogListing from '../../../components/blog/BlogListing.astro';
+import { posts, topics, topicLabel, type Post } from '../../../lib/blog';
+export async function getStaticPaths() {
+  const allEntries = await posts();
+  return topics(allEntries, 'category').map(([topic]) => ({
+    params: { topic },
+    props: { entries: allEntries.filter(post => post.data.category === topic), allEntries },
+  }));
+}
+interface Props { entries: Post[]; allEntries: Post[] }
+const { entries, allEntries } = Astro.props;
+const topic = Astro.params.topic!;
+---
+<BlogListing title={topicLabel(topic)} description={'Articles filed under ' + topicLabel(topic) + '.'} entries={entries} allEntries={allEntries} />

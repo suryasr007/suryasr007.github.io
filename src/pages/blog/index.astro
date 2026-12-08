@@ -1,0 +1,6 @@
+---
+import BlogListing from '../../components/blog/BlogListing.astro';
+import { posts } from '../../lib/blog';
+const entries = await posts();
+---
+<BlogListing title="Engineering notes" description="Practical lessons from backend engineering, Applied AI and everything in between." entries={entries} allEntries={entries} />

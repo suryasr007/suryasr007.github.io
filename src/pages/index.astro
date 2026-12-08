@@ -1,4 +1,5 @@
 ---
+import { posts, postUrl, formatDate } from '../lib/blog';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import BackendMotifs from '../components/BackendMotifs.astro';
@@ -7,6 +8,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import TagList from '../components/TagList.astro';
 import { Lightbulb, Layers, Hammer, Compass, TrendingUp, Server, Cloud, Database, BrainCircuit, Film, Network, Package, Workflow, ArrowUpRight, CheckCircle, CircleDashed } from 'lucide-astro';
 import { profile, philosophy, expertise, domains, interests, experience, projects, ai, writing } from '../data/portfolio.json';
+const recentPosts = (await posts(false)).slice(0, 3);
 const colors = ['var(--accent)','var(--blue)','var(--amber)','var(--purple)','var(--orange)'];
 const philosophyIcons = [Lightbulb, Layers, Hammer, Compass, TrendingUp];
 const expertiseIcons = [Server, Cloud, Database, BrainCircuit];
@@ -78,6 +80,8 @@ const projectIcons = [Package, Workflow];
   <section id="writing" class="portfolio-section">
     <SectionHeading number="08" label="Technical writing" title="Notes from an engineer" accent="var(--blue)" />
     <p class="muted">Experiments, discoveries and lessons worth sharing.</p>
+    {recentPosts.map(post => <article class="panel writing-panel" style="--item-accent:var(--blue)"><p class="small">{formatDate(post.data.publishedAt)}</p><h3><a href={postUrl(post)}>{post.data.title}</a></h3><p>{post.data.description}</p></article>)}
+    <p><a href="/blog/">Browse engineering notes →</a></p>
     {writing.map(item => <article class="panel writing-panel" style="--item-accent:var(--accent)"><TagList tags={item.tags} /><h3><a href={item.url}>{item.title} <ArrowUpRight size={17} aria-hidden="true" /></a></h3><p>{item.description}</p></article>)}
   </section>
 </BaseLayout>
