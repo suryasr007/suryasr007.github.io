@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Server, Cloud, Database, BrainCircuit } from 'lucide-astro';
+const areas = [
+  { title: 'Backend Engineering', detail: 'Python · Django · REST APIs', icon: Server, color: 'var(--accent)' },
+  { title: 'Cloud & DevOps', detail: 'AWS · Docker · Ansible', icon: Cloud, color: 'var(--blue)' },
+  { title: 'Distributed Systems', detail: 'PostgreSQL · Redis · Celery', icon: Database, color: 'var(--amber)' },
+  { title: 'Applied AI — Learning', detail: 'LLM APIs · Inference · Experiments', icon: BrainCircuit, color: 'var(--purple)' },
+];
+---
+<BaseLayout title="Surya Teja Valluri | Software Engineer" description="Python backend engineering, infrastructure automation and Applied AI exploration.">
+  <section class="hero">
+    <p class="eyebrow">Building. Learning. Evolving.</p>
+    <h1>Surya Teja Valluri</h1>
+    <h2>Senior Python Backend Engineer</h2>
+    <p>Building reliable systems and exploring Applied AI.</p>
+    <p class="location">Hyderabad, India</p>
+  </section>
+  <section aria-labelledby="expertise">
+    <h2 id="expertise">Engineering expertise</h2>
+    <div class="grid">
+      {areas.map(({title, detail, icon: Icon, color}) => (
+        <article class="card" style={`--card-accent: ${color}`}>
+          <Icon size={26} aria-hidden="true" />
+          <h3>{title}</h3>
+          <p>{detail}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <p class="preview-note">Foundation preview · full portfolio content and navigation will follow in the next implementation phase.</p>
+</BaseLayout>
+<style>
+  .hero { background: var(--hero); padding: clamp(1.5rem, 6vw, 4rem); border-radius: 1.5rem; border: 1px solid var(--border); margin-bottom: 3rem; }
+  .eyebrow { color: var(--accent); font-weight: 650; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.1; margin: .6rem 0; color: var(--blue); }
+  h2 { line-height: 1.3; }
+  .hero h2 { font-size: clamp(1.15rem, 3vw, 1.6rem); }
+  .hero p:not(.eyebrow), .card p, .preview-note { color: var(--muted); }
+  .location { font-size: .9rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .card { padding: 1.5rem; border: 1px solid var(--border); border-top: 3px solid var(--card-accent); border-radius: 1rem; background: var(--panel); }
+  .card h3 { color: var(--card-accent); margin: .6rem 0; }
+  .card p { margin-bottom: 0; }
+  .preview-note { font-size: .875rem; margin-top: 2rem; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
