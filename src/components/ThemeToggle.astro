@@ -1,21 +1,23 @@
 ---
 import { Sun, Moon } from 'lucide-astro';
 ---
-<button id="theme-toggle" type="button" aria-label="Switch color theme">
+<button id="theme-toggle" hidden type="button" aria-label="Switch color theme">
   <span class="sun"><Sun size={20} aria-hidden="true" /></span>
   <span class="moon"><Moon size={20} aria-hidden="true" /></span>
 </button>
 <style>
   button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); color: var(--accent); cursor: pointer; }
+  button[hidden] { display:none; }
   span { display: flex; }
   :global(html[data-theme='dark']) .moon { display: none; }
   :global(html[data-theme='light']) .sun { display: none; }
   @media (prefers-color-scheme: dark) { :global(html:not([data-theme])) .moon { display: none; } }
   @media (prefers-color-scheme: light) { :global(html:not([data-theme])) .sun { display: none; } }
 </style>
-<script>
-  const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+<script is:inline>
+  const button = document.getElementById('theme-toggle');
   if (button) {
+    button.hidden = false;
     const syncLabel = () => {
       const dark = document.documentElement.dataset.theme === 'dark';
       button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');

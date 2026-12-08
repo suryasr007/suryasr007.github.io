@@ -26,6 +26,8 @@
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, sans-serif; }
 a { color: var(--blue); }
 button { font: inherit; }
+:focus { outline: 3px solid var(--blue); outline-offset: 4px; }
+:focus:not(:focus-visible) { outline: none; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .shell { width: min(100% - 2rem, 1040px); margin-inline: auto; }
 .site-header { display: flex; align-items: center; justify-content: space-between; padding-block: 1.5rem; }
@@ -34,3 +36,6 @@ button { font: inherit; }
 .site-footer { border-top: 1px solid var(--border); padding-block: 2rem; margin-top: 3rem; color: var(--muted); font-size: .875rem; }
 .skip-link { position: absolute; left: 1rem; top: -5rem; background: var(--panel); padding: .5rem 1rem; z-index: 10; }
 .skip-link:focus { top: 1rem; }
+
+/* Decorative animations need not consume resources off screen. */
+.offscreen-motion *, .offscreen-motion *::before, .offscreen-motion *::after { animation-play-state: paused !important; }

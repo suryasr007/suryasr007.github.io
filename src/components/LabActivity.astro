@@ -39,5 +39,6 @@ const lines = [
 @keyframes lab-type {0%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(var(--chars),end)}2%,92%{clip-path:inset(0 0 0 0)}93%,100%{clip-path:inset(0 100% 0 0)}}
 @keyframes lab-blink {50%{opacity:0}}
 @media(max-width:620px){.lab-activity{grid-template-columns:1fr}}
+@supports not (clip-path:inset(0)) {.line span{animation:none}}
 @media(prefers-reduced-motion:reduce){.spinner,.line span,.cursor{animation:none}}
 </style>

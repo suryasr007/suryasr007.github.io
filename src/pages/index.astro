@@ -11,7 +11,7 @@ const colors = ['var(--accent)','var(--blue)','var(--amber)','var(--purple)','va
 const philosophyIcons = [Lightbulb, Layers, Hammer, Compass, TrendingUp];
 const expertiseIcons = [Server, Cloud, Database, BrainCircuit];
 const domainIcons = [Film, Cloud, Layers, Network];
-const projectIcons = [Package, Workflow, Server];
+const projectIcons = [Package, Workflow];
 ---
 <BaseLayout title={`${profile.name} | ${profile.title}`} description={profile.intro}>
   <Hero />
@@ -84,15 +84,14 @@ const projectIcons = [Package, Workflow, Server];
 <style>
 .portfolio-section { padding-block:3rem; border-bottom:1px solid var(--border); scroll-margin-top:5rem; }
 .lead { font-size:1.1rem; max-width:75ch; color:var(--text); }
-.muted,.panel p,.principle p,.timeline ul { color:var(--muted); }
-.card-grid,.philosophy-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-.project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.muted,.panel p,.principle p,.timeline .career-details { color:var(--muted); }
+.card-grid,.philosophy-grid,.project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
 .panel { border:1px solid var(--border); border-top:3px solid var(--item-accent); padding:1.4rem; border-radius:1rem; background:var(--panel); min-width:0; }
 .panel > svg,.project-icon > svg { color:var(--item-accent); }
 h3 { margin:.65rem 0 .35rem; font-size:1.1rem; line-height:1.4; }
 .panel h3 { color:var(--item-accent); }.panel p,.principle p { margin:.35rem 0; }
 .principle { display:flex; align-items:flex-start; gap:.85rem; padding:.7rem 0; }.principle h3{margin:0}
-.icon-tile { flex:none; display:grid; place-items:center; width:46px; height:46px; border-radius:.8rem; color:var(--item-accent); background:color-mix(in srgb,var(--item-accent) 12%,var(--panel)); }
+.icon-tile { flex:none; display:grid; place-items:center; width:46px; height:46px; border-radius:.8rem; color:var(--item-accent); background:var(--panel);background:color-mix(in srgb,var(--item-accent) 12%,var(--panel)); }
 .motto { border-left:3px solid var(--orange); padding:1rem 1.25rem; background:var(--panel); border-radius:0 .8rem .8rem 0; color:var(--orange); font-style:italic; margin:1.2rem 0 0; }
 .domain-note { margin-top:1rem; }.small{font-size:.8rem}
 .timeline { list-style:none; padding:0 0 0 1.3rem; margin:0; border-left:2px solid var(--border); }
@@ -101,7 +100,7 @@ h3 { margin:.65rem 0 .35rem; font-size:1.1rem; line-height:1.4; }
 .timeline-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem 1rem; }.timeline-head h3{margin:0;font-size:1.35rem}.timeline-head span{color:var(--item-accent);font-size:.85rem}
 .domain-label { margin:.25rem 0; font-weight:600; }.timeline .career-details {padding-left:1.1rem;margin:.5rem 0}
 .project-icon {display:flex;justify-content:space-between;align-items:center}.project-icon a{color:var(--item-accent);display:grid;place-items:center;width:44px;height:44px}
-.ai-panel {padding:clamp(1.2rem,3vw,2rem);border:1px solid color-mix(in srgb,var(--purple) 40%,var(--border));border-radius:1.2rem;background:color-mix(in srgb,var(--purple) 8%,var(--panel));}.ai-panel > svg{color:var(--purple)}
+.ai-panel {padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--border);border:1px solid color-mix(in srgb,var(--purple) 40%,var(--border));border-radius:1.2rem;background:var(--panel);background:color-mix(in srgb,var(--purple) 8%,var(--panel));}
 .ai-list {list-style:none;margin:.7rem 0 0;padding:0}.ai-list li{display:flex;align-items:center;gap:.6rem;margin:.65rem 0;color:var(--muted)}.ai-list svg{flex:none;color:var(--accent)}.upcoming svg{color:var(--purple)}
 .writing-panel h3 a{display:inline-flex;align-items:center;gap:.5rem;color:var(--text)}.writing-panel h3 a:hover{color:var(--accent)}
 @media(max-width:760px){.project-grid{grid-template-columns:1fr}.portfolio-section{padding-block:2.3rem}}

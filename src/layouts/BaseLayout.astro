@@ -32,6 +32,19 @@ const links = [['About','about'],['Expertise','expertise'],['Domains','domains']
     </header>
     <main id="main" class="shell"><slot /></main>
     <FloatingContact />
+    <script is:inline>
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            entry.target.classList.toggle('offscreen-motion', !entry.isIntersecting);
+          });
+        });
+        document.querySelectorAll('.backend-motifs, .lab-activity').forEach(function(el) {
+          el.classList.add('offscreen-motion');
+          observer.observe(el);
+        });
+      }
+    </script>
     <footer class="shell site-footer">
       <a class="brand" href="/">surya<span>.dev</span></a>
       <p>Engineer. Builder. Lifelong learner.</p>
