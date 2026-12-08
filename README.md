@@ -39,12 +39,131 @@ The portfolio is static HTML with system fonts, inline SVG and native CSS. Brows
 
 Run `npm run build` followed by `node scripts/check-performance.mjs` to enforce a 32 KiB gzip budget for the home page and local CSS/JS assets (including inline styles and scripts), plus a 2 KiB gzip budget for external JS assets. This is an artifact-size check, not a network or Lighthouse benchmark.
 
-## Publishing articles
+## How to add a blog post
 
-Create src/content/blog/<slug>/index.md and place images in a sibling images/ directory. Use the included draft as a template. Frontmatter requires title, description, slug, publishedAt, category; tags are optional. Use lowercase hyphenated slugs, tags and categories. Set draft: false only after review. Drafts and future-dated posts are excluded from production routes, homepage and RSS. Draft source files are still visible in this public repository; do not include confidential material.
+### 1. Create an article directory
 
-Use relative Markdown image links, and optional cover: ./images/cover.webp with coverAlt: "Descriptive alt text". Astro processes local raster images; SVG diagrams remain vector images. Code fences are highlighted at build time. Reading time is an estimate at 200 words/minute. Browse /blog/, /blog/category/<category>/, /blog/tag/<tag>/ and /rss.xml.
+Choose a unique, lowercase, hyphen-separated slug. For example:
 
-Mermaid authoring: export diagrams to SVG using Mermaid CLI or an editor before committing, then embed the local SVG in Markdown. This deliberately avoids a browser-side Mermaid runtime and keeps the lockfile unchanged. Native Mermaid fence rendering is not implemented yet.
+```sh
+mkdir -p src/content/blog/understanding-llm-inference/images
+touch src/content/blog/understanding-llm-inference/index.md
+```
 
-The RSS domain uses Astro's site setting; change that to the custom domain during production deployment.
+```text
+src/content/blog/
+└── understanding-llm-inference/
+    ├── index.md
+    └── images/
+        ├── cover.webp
+        └── architecture.svg
+```
+
+The images are optional. Each article must have an `index.md` directly inside its own directory. The frontmatter slug determines its URL.
+
+### 2. Add frontmatter and write the article
+
+Start `index.md` with the following metadata, then write regular Markdown:
+
+````markdown
+---
+title: "Understanding LLM Inference"
+description: "Practical notes on how language models generate responses."
+slug: understanding-llm-inference
+publishedAt: 2026-12-08
+category: applied-ai
+tags: [python, llm, inference]
+draft: true
+---
+
+Introduce the topic and explain why it matters.
+
+## How inference works
+
+Explain the concept using practical examples.
+
+## Python example
+
+```python
+print("Hello, inference!")
+```
+
+## Key takeaways
+
+- Summarize what you learned.
+````
+
+| Field | Required | Purpose |
+| --- | --- | --- |
+| `title` | Yes | Article headline |
+| `description` | Yes | Summary used in listings and metadata |
+| `slug` | Yes | Unique URL segment, e.g. `understanding-llm-inference` |
+| `publishedAt` | Yes | Publication date (`YYYY-MM-DD`) |
+| `category` | Yes | One category, e.g. `applied-ai` |
+| `tags` | No | List of tags; defaults to an empty list |
+| `draft` | No | Defaults to `true`; set to `false` to publish |
+| `updatedAt` | No | Date of a later revision |
+| `cover` | No | Relative path to a local cover image |
+| `coverAlt` | If cover is set | Descriptive alternative text |
+
+Use lowercase hyphenated values for slugs, categories and tags. Reuse existing topics where appropriate. Do not include `#` in frontmatter tags; the UI adds it automatically. Use `##` and `###` headings in the article body because the page already renders the title as its H1. The table of contents, reading time and syntax highlighting are generated automatically.
+
+### 3. Add images or diagrams (optional)
+
+Save article assets in the sibling `images/` directory and reference them relative to `index.md`:
+
+```markdown
+![Request and response flow](./images/architecture.svg)
+```
+
+For an optional cover, add these fields inside the existing frontmatter after creating the referenced file:
+
+```yaml
+cover: ./images/cover.webp
+coverAlt: "Illustration of an LLM inference workflow"
+```
+
+Prefer WebP for photographs, SVG for diagrams and PNG for screenshots where necessary. Astro processes local raster images; SVG diagrams stay vector-based. Export Mermaid diagrams to SVG before embedding them. Native Mermaid code-fence rendering is not implemented, and no browser-side Mermaid runtime is loaded.
+
+### 4. Preview the draft
+
+```sh
+npm run dev
+```
+
+Open `http://localhost:4321/blog/understanding-llm-inference/` and verify headings, code blocks, images, tags and mobile layout. Drafts and future-dated articles are visible in development, but excluded from production article routes, listings, homepage and RSS.
+
+**Important:** Draft source files are still publicly visible when committed to this public repository. Do not commit confidential material or unpublished content you intend to keep private.
+
+### 5. Publish
+
+When the article is ready, set `draft: false` and ensure `publishedAt` is today or earlier. Then run:
+
+```sh
+npm run check
+npm run build
+node scripts/check-performance.mjs
+npm run preview
+```
+
+Verify the article appears in `/blog/`, its category and tag pages, and `/rss.xml`. The latest published articles also appear on the homepage. No manual route or navigation registration is required.
+
+Commit the article and any images on your article branch:
+
+```sh
+git add src/content/blog/understanding-llm-inference/
+git commit -m "Publish article about LLM inference"
+git push -u origin HEAD
+```
+
+Create a pull request and merge after CI passes. The article will be live after the Astro production deployment is configured and completes successfully.
+
+### Reference
+
+- Sample draft: [LLM inference experiments](src/content/blog/llm-inference-experiments/index.md)
+- Frontmatter validation: [content.config.ts](src/content.config.ts)
+- Blog index: `/blog/`
+- Article: `/blog/<slug>/`
+- Category: `/blog/category/<category>/`
+- Tag: `/blog/tag/<tag>/`
+- RSS: `/rss.xml` (uses the domain configured in `astro.config.mjs`)
