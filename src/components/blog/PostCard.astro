@@ -11,7 +11,7 @@ const { data } = post;
     <p class="meta"><a href={`/blog/category/${data.category}/`}>{topicLabel(data.category)}</a> · <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time> · {readingTime(post.body)} min read</p>
     <h2><a href={postUrl(post)}>{data.title}</a>{data.draft && <span class="draft">Draft</span>}</h2>
     <p>{data.description}</p>
-    <ul class="topics">{data.tags.map(tag => <li><a href={`/blog/tag/${tag}/`}>{topicLabel(tag)}</a></li>)}</ul>
+    <ul class="topics">{data.tags.map(tag => <li><a href={`/blog/tag/${tag}/`}>#{tag}</a></li>)}</ul>
   </div>
 </article>
 <style>

@@ -19,3 +19,5 @@
 .prose th,.prose td {border:1px solid var(--border);padding:.55rem .75rem;text-align:left}
 .prose th {background:var(--panel)}
 .article footer {border-top:1px solid var(--border);padding-top:1.5rem;margin-top:3rem}
+
+.article-tags a {display:inline-block;border:1px solid var(--border);border-radius:.35rem;padding:.15rem .5rem;color:var(--accent);text-decoration:none}.article-tags a:hover{text-decoration:underline}

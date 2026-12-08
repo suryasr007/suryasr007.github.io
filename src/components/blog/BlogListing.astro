@@ -14,7 +14,7 @@ const { title, description, entries, allEntries } = Astro.props;
   <div class="blog-grid">
     <aside class="sidebar">
       <nav class="filters" aria-label="Article topics">
-        {(['category','tag'] as const).map(kind => <div class="topic-group"><h2>{kind === 'category' ? 'Categories' : 'Tags'}</h2><ul class:list={[kind === 'tag' && 'tag-links']}>{topics(allEntries, kind).map(([name,count]) => <li><a href={`/blog/${kind}/${name}/`} aria-current={Astro.url.pathname === `/blog/${kind}/${name}/` ? 'page' : undefined}>{topicLabel(name)} <span>({count})</span></a></li>)}</ul></div>)}
+        {(['category','tag'] as const).map(kind => <div class="topic-group"><h2>{kind === 'category' ? 'Categories' : 'Tags'}</h2><ul class:list={[kind === 'tag' && 'tag-links']}>{topics(allEntries, kind).map(([name,count]) => <li><a href={`/blog/${kind}/${name}/`} aria-current={Astro.url.pathname === `/blog/${kind}/${name}/` ? 'page' : undefined}>{kind === 'tag' ? '#' + name : topicLabel(name)} <span>({count})</span></a></li>)}</ul></div>)}
       </nav>
       <a class="rss-link" href="/rss.xml"><Rss size={18} aria-hidden="true" /> Subscribe via RSS</a>
     </aside>

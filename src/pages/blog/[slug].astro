@@ -21,7 +21,7 @@ const { data } = post;
       <h1>{data.title}</h1>
       <p class="dek">{data.description}</p>
       {data.updatedAt && <p class="article-meta">Updated <time datetime={data.updatedAt.toISOString()}>{formatDate(data.updatedAt)}</time></p>}
-      <ul class="article-tags">{data.tags.map(tag => <li><a href={`/blog/tag/${tag}/`}>{topicLabel(tag)}</a></li>)}</ul>
+      <ul class="article-tags">{data.tags.map(tag => <li><a href={`/blog/tag/${tag}/`}>#{tag}</a></li>)}</ul>
     </header>
     {data.cover && <Image src={data.cover} alt={data.coverAlt!} width={960} format="webp" loading="eager" class="article-cover" />}
     {headings.some(h => h.depth === 2 || h.depth === 3) && <nav class="article-toc" aria-label="On this page"><h2>On this page</h2><ul>{headings.filter(h => h.depth === 2 || h.depth === 3).map(h => <li class:list={[h.depth === 3 && 'nested']}><a href={'#' + h.slug}>{h.text}</a></li>)}</ul></nav>}
