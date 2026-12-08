@@ -2,7 +2,13 @@
 import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import FloatingContact from '../components/FloatingContact.astro';
-interface Props { title: string; description: string; }
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  article?: { publishedAt: Date; updatedAt?: Date };
+  image?: string;
+}
 const { title, description, noindex = false, article, image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const socialImage = image ? new URL(image, canonical).href : undefined;
