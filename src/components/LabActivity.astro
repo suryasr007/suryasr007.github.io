@@ -1,0 +1,43 @@
+---
+import { LoaderCircle, Terminal } from 'lucide-astro';
+const lines = [
+  { text: '$ python inference.py', delay: 0 },
+  { text: '  exploring LLM APIs ...', delay: 1.4 },
+  { text: '  inspecting token streams ...', delay: 2.8 },
+  { text: '  next: retrieval and agents', delay: 4.2 },
+];
+---
+<div class="lab-activity">
+  <div class="lab-status">
+    <LoaderCircle class="spinner" size={26} aria-hidden="true" />
+    <div><strong>Learning in progress</strong><p>Experimenting, building, iterating.</p></div>
+  </div>
+  <div class="terminal" aria-hidden="true">
+    <div class="terminal-top"><Terminal size={15} /><span>ai-lab / learning.log</span><span class="live-dot"></span></div>
+    <div class="terminal-body">
+      {lines.map(line => <div class="line"><span style={`--delay:${line.delay}s;--chars:${line.text.length}`}>{line.text}</span></div>)}
+      <div class="cursor-line"><span>›</span><span class="cursor"></span></div>
+    </div>
+  </div>
+</div>
+<style>
+.lab-activity {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.2rem;align-items:center}
+.lab-status {display:flex;align-items:center;gap:.8rem;color:var(--purple)}
+.lab-status strong {font-size:1.15rem}
+.lab-status p {color:var(--muted);font-size:.85rem;margin:.2rem 0 0}
+.spinner {flex:none;animation:lab-spin 3s linear 3}
+.terminal {min-width:0;background:#111a2b;color:#c4b5fd;border:1px solid #35435f;border-radius:.8rem;overflow:hidden;font: .76rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.terminal-top {display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem;border-bottom:1px solid #35435f;color:#aab9d0}
+.live-dot {margin-left:auto;width:8px;height:8px;border-radius:50%;background:#5eead4}
+.terminal-body {padding:.7rem .85rem;overflow-x:auto}
+.line {height:1.6em;white-space:pre}
+.line span {display:inline-block;clip-path:inset(0 0 0 0);animation:lab-type 1.2s steps(var(--chars),end) var(--delay) both}
+.line:first-child {color:#5eead4}
+.cursor-line {display:flex;gap:.4rem;align-items:center;color:#5eead4;height:1.6em}
+.cursor {width:7px;height:1em;background:#5eead4;animation:lab-blink .8s step-end 10}
+@keyframes lab-spin {to{transform:rotate(360deg)}}
+@keyframes lab-type {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes lab-blink {50%{opacity:0}}
+@media(max-width:620px){.lab-activity{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.spinner,.line span,.cursor{animation:none}}
+</style>

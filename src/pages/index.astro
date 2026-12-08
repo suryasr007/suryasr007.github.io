@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import LabActivity from '../components/LabActivity.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import TagList from '../components/TagList.astro';
 import { Lightbulb, Layers, Hammer, Compass, TrendingUp, Server, Cloud, Database, BrainCircuit, Film, Network, Package, Workflow, ArrowUpRight, CheckCircle, CircleDashed } from 'lucide-astro';
@@ -52,7 +53,7 @@ const projectIcons = [Package, Workflow, Server];
     </ol>
   </section>
   <section id="projects" class="portfolio-section">
-    <SectionHeading number="06" label="Open source" title="My open-source projects" />
+    <SectionHeading number="06" label="Open source" title="Open-source projects &amp; contributions" />
     <div class="project-grid">
       {projects.map((item,i) => { const Icon=projectIcons[i]; return (
         <article class="panel" style={`--item-accent:${colors[i]}`}><div class="project-icon"><Icon size={28} aria-hidden="true" />{item.url && <a href={item.url} aria-label={`View ${item.title}`}><ArrowUpRight size={21} aria-hidden="true" /></a>}</div><h3>{item.title}</h3><p>{item.description}</p><TagList tags={item.tags} accent={colors[i]} /></article>
@@ -62,7 +63,7 @@ const projectIcons = [Package, Workflow, Server];
   <section id="ai-lab" class="portfolio-section">
     <SectionHeading number="07" label="The AI Lab" title="From backend systems to intelligent systems." accent="var(--purple)" />
     <div class="ai-panel">
-      <BrainCircuit size={38} aria-hidden="true" />
+      <LabActivity />
       <p class="lead">Bringing production software engineering principles to LLM-powered applications through hands-on learning.</p>
       <div class="card-grid">
         <div><h3>Experiments so far</h3><ul class="ai-list">{ai.completed.map(item => <li><CheckCircle size={18} aria-hidden="true" />{item}</li>)}</ul></div>
@@ -81,7 +82,7 @@ const projectIcons = [Package, Workflow, Server];
 .lead { font-size:1.1rem; max-width:75ch; color:var(--text); }
 .muted,.panel p,.principle p,.timeline ul { color:var(--muted); }
 .card-grid,.philosophy-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-.project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
 .panel { border:1px solid var(--border); border-top:3px solid var(--item-accent); padding:1.4rem; border-radius:1rem; background:var(--panel); min-width:0; }
 .panel > svg,.project-icon > svg { color:var(--item-accent); }
 h3 { margin:.65rem 0 .35rem; font-size:1.1rem; line-height:1.4; }
