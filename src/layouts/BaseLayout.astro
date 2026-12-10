@@ -12,7 +12,7 @@ interface Props {
 const { title, description, noindex = false, article, image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const socialImage = image ? new URL(image, canonical).href : undefined;
-const links = [['About','about'],['Expertise','expertise'],['Domains','domains'],['Experience','experience'],['Projects','projects'],['AI Lab','ai-lab'],['Writing','writing']];
+const links = [['About','about'],['Expertise','expertise'],['Domains','domains'],['Experience','experience'],['Projects','projects'],['AI Lab','ai-lab']];
 ---
 <!doctype html>
 <html lang="en">
@@ -51,7 +51,7 @@ const links = [['About','about'],['Expertise','expertise'],['Domains','domains']
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header shell">
       <a class="brand" href="/">surya_teja<span>()</span></a>
-      <nav aria-label="Main navigation">{links.map(([label,id]) => <a href={`/#${id}`}>{label}</a>)}<a href="/blog/">Blog</a></nav>
+      <nav aria-label="Main navigation">{links.map(([label,id]) => <a class="section-link" href={`/#${id}`}>{label}</a>)}<a class="blog-link" href="/blog/">Blog</a></nav>
       <ThemeToggle />
     </header>
     <main id="main" class="shell"><slot /></main>
@@ -83,5 +83,5 @@ nav a { color:var(--muted); text-decoration:none; font-size:.85rem; padding:.3re
 nav a:hover { color:var(--accent); text-decoration:underline; }
 .site-footer { text-align:center; border-top:0; margin-top:0; padding-bottom:5rem; }
 .site-footer p { margin:.4rem 0; }
-@media(max-width:760px){nav{order:3;width:100%;justify-content:flex-start;gap:.45rem 1rem}.site-header{padding-block:1rem}}
+@media(max-width:760px){nav .section-link{display:none}nav{margin-left:auto;flex-wrap:nowrap}.site-header{padding-block:1rem;gap:.65rem;flex-wrap:nowrap}}
 </style>
