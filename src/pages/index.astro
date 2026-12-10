@@ -1,5 +1,4 @@
 ---
-import { posts, postUrl, formatDate } from '../lib/blog';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import BackendMotifs from '../components/BackendMotifs.astro';
@@ -7,8 +6,7 @@ import LabActivity from '../components/LabActivity.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import TagList from '../components/TagList.astro';
 import { Lightbulb, Layers, Hammer, Compass, TrendingUp, Server, Cloud, Database, BrainCircuit, Film, Network, Package, Workflow, ArrowUpRight, CheckCircle, CircleDashed } from 'lucide-astro';
-import { profile, philosophy, expertise, domains, interests, experience, projects, ai, writing } from '../data/portfolio.json';
-const recentPosts = (await posts(false)).slice(0, 3);
+import { profile, philosophy, expertise, domains, interests, experience, projects, ai } from '../data/portfolio.json';
 const colors = ['var(--accent)','var(--blue)','var(--amber)','var(--purple)','var(--orange)'];
 const philosophyIcons = [Lightbulb, Layers, Hammer, Compass, TrendingUp];
 const expertiseIcons = [Server, Cloud, Database, BrainCircuit];
@@ -77,13 +75,6 @@ const projectIcons = [Package, Workflow];
       </div>
     </div>
   </section>
-  <section id="writing" class="portfolio-section">
-    <SectionHeading number="08" label="Technical writing" title="Notes from an engineer" accent="var(--blue)" />
-    <p class="muted">Experiments, discoveries and lessons worth sharing.</p>
-    {recentPosts.map(post => <article class="panel writing-panel" style="--item-accent:var(--blue)"><p class="small">{formatDate(post.data.publishedAt)}</p><h3><a href={postUrl(post)}>{post.data.title}</a></h3><p>{post.data.description}</p></article>)}
-    <p><a href="/blog/">Browse engineering notes →</a></p>
-    {writing.map(item => <article class="panel writing-panel" style="--item-accent:var(--accent)"><TagList tags={item.tags} /><h3><a href={item.url}>{item.title} <ArrowUpRight size={17} aria-hidden="true" /></a></h3><p>{item.description}</p></article>)}
-  </section>
 </BaseLayout>
 <style>
 .portfolio-section { padding-block:3rem; border-bottom:1px solid var(--border); scroll-margin-top:5rem; }
@@ -106,7 +97,6 @@ h3 { margin:.65rem 0 .35rem; font-size:1.1rem; line-height:1.4; }
 .project-icon {display:flex;justify-content:space-between;align-items:center}.project-icon a{color:var(--item-accent);display:grid;place-items:center;width:44px;height:44px}
 .ai-panel {padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--border);border:1px solid color-mix(in srgb,var(--purple) 40%,var(--border));border-radius:1.2rem;background:var(--panel);background:color-mix(in srgb,var(--purple) 8%,var(--panel));}
 .ai-list {list-style:none;margin:.7rem 0 0;padding:0}.ai-list li{display:flex;align-items:center;gap:.6rem;margin:.65rem 0;color:var(--muted)}.ai-list svg{flex:none;color:var(--accent)}.upcoming svg{color:var(--purple)}
-.writing-panel h3 a{display:inline-flex;align-items:center;gap:.5rem;color:var(--text)}.writing-panel h3 a:hover{color:var(--accent)}
 @media(max-width:760px){.project-grid{grid-template-columns:1fr}.portfolio-section{padding-block:2.3rem}}
 @media(max-width:540px){.card-grid,.philosophy-grid{grid-template-columns:1fr}.panel{padding:1.15rem}}
 .role-label {color:var(--item-accent);font-weight:650;margin:.3rem 0;} .previous-skills {margin-top:1rem;border-top:1px solid var(--border);padding-top:.65rem;}
